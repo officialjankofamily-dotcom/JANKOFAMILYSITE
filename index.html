@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JANKOFamily: Pokémon single cards</title>
+<meta name="description" content="Single Pokémon cards for collectors completing a master set. See what is in stock and build your order.">
+<meta name="theme-color" content="#1e2023">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#stock">Skip to cards</a>
+
+<header class="bar">
+  <a class="brand" id="brand" href="./">JANKOFamily</a>
+  <button class="cart-open" id="cartOpen" type="button">Cart <span id="cartCount">0</span></button>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Find the cards your master set is missing</h1>
+    <form class="finder" id="finder" role="search">
+      <label class="f-search">Search by name or number
+        <input id="q" type="search" autocomplete="off">
+      </label>
+      <label>Set
+        <select id="set"><option value="">All sets</option></select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="set">Card number</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+        </select>
+      </label>
+    </form>
+  </section>
+  <p class="status" id="status" role="status">Loading cards…</p>
+  <div id="stock" tabindex="-1"></div>
+</main>
+
+<footer>
+  <p>Prices are in Singapore dollars. Your order is confirmed when we reply to your message.</p>
+  <p>JANKOFamily is an independent seller and is not affiliated with Nintendo or The Pokémon Company.</p>
+</footer>
+
+<dialog class="cart" id="cart" aria-labelledby="cartTitle">
+  <div class="cart-head">
+    <h2 id="cartTitle">Your cart</h2>
+    <button class="plain" id="cartClose" type="button">Close</button>
+  </div>
+  <p class="notice" id="cartNotice" role="status" hidden></p>
+  <ul id="cartLines"></ul>
+  <p class="empty" id="cartEmpty">Your cart is empty. Add a card and it will show here.</p>
+  <div class="cart-foot" id="cartFoot">
+    <p class="total"><span>Total</span><strong id="total"></strong></p>
+    <button class="gold" id="copy" type="button">Copy order</button>
+    <p class="hint" id="copyMsg" role="status">Copy your order, then paste it to us in chat.</p>
+    <textarea id="orderText" aria-label="Order text" readonly hidden></textarea>
+    <p class="links" id="links"></p>
+    <button class="plain" id="clear" type="button">Empty cart</button>
+  </div>
+</dialog>
+
+<dialog class="zoom" id="zoom" aria-label="Card photo">
+  <img id="zoomImg" alt="">
+  <button class="gold" id="zoomClose" type="button">Close</button>
+</dialog>
+
+<noscript>Turn on JavaScript to see the cards in stock.</noscript>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
