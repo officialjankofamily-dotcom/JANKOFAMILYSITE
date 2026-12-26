@@ -73,7 +73,7 @@ function toCards(rows) {
 }
 
 async function fetchSheet() {
-  const base = `https://docs.google.com/spreadsheets/d/${SHOP.sheetId}`;
+  const base = `https://docs.google.com/spreadsheets/d//1dmY--9bBjqzuA-ak3bGLcOKZqbaPjjoQWKm0FTk36mQ/edit?usp=sharing${SHOP.sheetId}`;
   const urls = [
     `${base}/export?format=csv&gid=${SHOP.sheetTab}`,
     `${base}/gviz/tq?tqx=out:csv&headers=1&gid=${SHOP.sheetTab}`,
